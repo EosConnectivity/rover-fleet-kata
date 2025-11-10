@@ -13,7 +13,7 @@ You are tasked with developing the **controller** (also called the *base station
 This repository contains:
 
 - A **Rover client** implementation (`rover/` directory) written in **Rust**.
-  - It acts as a simplified IoT device that connects to a controller and sends binary telemetry.
+  - It acts as a simplified IoT device that connects to a controller and sends telemetry.
 
 You do **not** need to modify the rover code.  
 However, you are expected to **understand its behavior** by reading `rover/src/main.rs`.
