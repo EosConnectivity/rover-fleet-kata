@@ -1,0 +1,17 @@
+[package]
+name = "rover"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Company <engineering@yourcompany.com>"]
+description = "IoT Mars Rover client simulator for Fleet Tracker Kata"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.100"
+clap = { version = "4.5.51", features = ["derive", "env"] }
+thiserror = "2.0.17"
+tokio = { version = "1.48.0", features = ["full"] }
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.20", features = ["fmt", "env-filter"] }
+statrs = { version = "0.18.0" , features = ["rand"] }
+rand = { version = "0.8.5" }
