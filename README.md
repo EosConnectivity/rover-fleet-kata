@@ -24,13 +24,15 @@ However, you are expected to **understand its behavior** by reading `rover/src/m
 
 You must implement the **Controller** component — a program capable of:
 
-1. Accepting connections from one or more rovers.
-2. Managing a **grid** (of your chosen size) where rovers move.
-3. Preventing **collisions** between rovers.
-4. Handling **out-of-bounds** positions and other special conditions as you see fit.
-5. Sending commands to rovers to make them move or rotate.
-6. Receiving and interpreting the binary telemetry they send.
-
+- Accepting connections from one or more rovers.
+- Managing a **grid** (of your chosen size) where rovers move, and tracking the position of the rovers in the grid.
+- Preventing **collisions** between rovers.
+- Handling **out-of-bounds** positions and other special conditions as you see fit.
+- Sending commands to rovers to make them move or rotate.
+- Receiving and interpreting the binary telemetry they send.
+- Providing a user interface for controlling and monitoring rovers:
+  * This may be a CLI (command-line) interface, or
+  * A REST API exposing endpoints for issuing commands and viewing rover state.
 You may implement the controller in **any language you prefer**.
 
 ---
@@ -46,21 +48,6 @@ You are told that:
 
 Your task is to decipher the format and meaning of these packets by inspecting the rover’s source code at  
 `rover/src/main.rs`.
-
----
-
-## Functional Requirements
-
-Your **Controller** program should:
-
-- Accept any number of simultaneous rover connections.
-- Track each rover’s position and orientation on the grid.
-- Prevent or handle collisions and overlapping positions.
-- Handle out-of-bounds moves according to your own design.
-- Provide a **user interface** for controlling and monitoring rovers:
-  - This may be a **CLI** (command-line) interface, or
-  - A **REST API** exposing endpoints for issuing commands and viewing rover state.
-- Be well-structured, maintainable, and documented.
 
 ---
 

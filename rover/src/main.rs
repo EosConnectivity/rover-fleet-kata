@@ -136,7 +136,7 @@ async fn reconnecting_loop(cli: &Cli, controller_addr: &str, state: &mut RoverSt
             Ok(stream) => {
                 info!("connected to controller");
                 if let Err(e) = handle_connection(cli, stream, state).await {
-                    warn!("connection handler ended: {e}");
+                    warn!("connection handler for rover `{}` ended: {e}", cli.rover_id);
                 }
                 attempt = 0;
             }
@@ -205,7 +205,7 @@ async fn handle_connection(cli: &Cli, stream: TcpStream, state: &mut RoverState)
         let normal = Normal::new(2000f64, 1000f64)?;
         let random_delay_ms = max(1000u64, normal.sample(&mut thread_rng()) as u64);
         match cmd {
-            "MOVE_FORWARD" | "FORWARD" | "M" => {
+            "MOVE_FORWARD" | "FORWARD" | "F" => {
                 tokio::time::sleep(Duration::from_millis(random_delay_ms)).await;
                 apply_move_forward(&mut state.pos, state.facing);
                 let mut w = w_arc.lock().await;
